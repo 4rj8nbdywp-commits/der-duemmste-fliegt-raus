@@ -149,27 +149,28 @@ function showMessage(message) {
 }
 
 async function createGame() {
-  const nickname = document.getElementById("hostName").value.trim();
+    const nickname = document.getElementById("hostName").value.trim();
 
-  if (!nickname) {
-    showMessage("Bitte gib deinen Spielernamen ein.");
-    return;
-  }
+    if (nickname.length < 2 || nickname.length > 20) {
+        showMessage("Nickname muss 2 bis 20 Zeichen haben.");
+        return;
+    }
 
-  showMessage("Spiel wird erstellt ...");
+    const { data, error } = await supabaseClient.rpc("create_room", {
+        p_nickname: nickname,
+        p_max_players: 5
+    });
 
-  const { data, error } = await supabaseClient.rpc("create_room", {
-    p_nickname: nickname,
-    p_max_players: 5
-  });
+    if (error) {
+        showMessage("Fehler: " + error.message);
+        return;
+    }
 
-  if (error) {
-    showMessage("Fehler: " + error.message);
-    return;
-  }
+    localStorage.setItem("room_code", data.room_code);
+    localStorage.setItem("player_token", data.player_token);
+    localStorage.setItem("player_id", data.player_id);
 
-  console.log(data);
-  showMessage("Antwort erhalten. Wir prüfen jetzt die Rückgabe.");
+    showMessage("Spiel erstellt! Dein Raumcode: " + data.room_code);
 }
 
 async function joinGame() {
