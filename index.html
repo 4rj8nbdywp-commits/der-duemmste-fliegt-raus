@@ -174,28 +174,34 @@ async function createGame() {
 }
 
 async function joinGame() {
-  const nickname = document.getElementById("joinName").value.trim();
-  const roomCode = document.getElementById("roomCode").value.trim();
+    const nickname = document.getElementById("joinName").value.trim();
+    const roomCode = document.getElementById("roomCode").value.trim();
 
-  if (!nickname || !roomCode) {
-    showMessage("Bitte Name und Raumcode eingeben.");
-    return;
-  }
+    if (nickname.length < 2 || nickname.length > 20) {
+        showMessage("Nickname muss 2 bis 20 Zeichen haben.");
+        return;
+    }
 
-  showMessage("Beitritt wird geprüft ...");
+    if (!/^\d{6}$/.test(roomCode)) {
+        showMessage("Bitte einen gültigen 6-stelligen Raumcode eingeben.");
+        return;
+    }
 
-  const { data, error } = await supabaseClient.rpc("join_room", {
-    p_room_code: roomCode,
-    p_nickname: nickname
-  });
+    const { data, error } = await supabaseClient.rpc("join_room", {
+        p_room_code: roomCode,
+        p_nickname: nickname
+    });
 
-  if (error) {
-    showMessage("Fehler: " + error.message);
-    return;
-  }
+    if (error) {
+        showMessage("Fehler: " + error.message);
+        return;
+    }
 
-  console.log(data);
-  showMessage("Antwort erhalten. Wir prüfen jetzt die Rückgabe.");
+    localStorage.setItem("room_code", roomCode);
+    localStorage.setItem("player_token", data.player_token);
+    localStorage.setItem("player_id", data.player_id);
+
+    showMessage("Du bist erfolgreich beigetreten! Raumcode: " + roomCode);
 }
 </script>
 
