@@ -148,6 +148,38 @@ function showMessage(message) {
   document.getElementById("message").textContent = message;
 }
 
+async function loadLobby() {
+    const roomCode = localStorage.getItem("room_code");
+    const playerToken = localStorage.getItem("player_token");
+
+    if (!roomCode || !playerToken) {
+        showMessage("Keine aktive Spielverbindung gefunden.");
+        return;
+    }
+
+    const { data, error } = await supabaseClient.rpc("get_room_state", {
+        p_room_code: roomCode,
+        p_player_token: playerToken
+    });
+
+    if (error) {
+        showMessage("Fehler beim Laden der Lobby: " + error.message);
+        return;
+    }
+
+    let playerList = data.players.map(player =>
+        player.seat_order + ". " + player.nickname +
+        (player.seat_order === 1 ? " (Host)" : "")
+    ).join("\n");
+
+    showMessage(
+        "Raum: " + data.room_code +
+        "\nSpieler: " + data.player_count + " / " + data.max_players +
+        "\n\n" + playerList +
+        "\n\n" + (data.can_start ? "Du kannst das Spiel starten." : "Warte auf weitere Spieler.")
+    );
+}
+
 async function createGame() {
     const nickname = document.getElementById("hostName").value.trim();
 
