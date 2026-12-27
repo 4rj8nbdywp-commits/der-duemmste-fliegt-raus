@@ -2,252 +2,68 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#10131d">
 <title>Der Dümmste fliegt raus</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #10131d;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-}
-
-.container {
-  width: 100%;
-  max-width: 430px;
-  text-align: center;
-}
-
-h1 {
-  font-size: 38px;
-  line-height: 1.15;
-}
-
-h1 span {
-  color: #f5b942;
-}
-
-.subtitle {
-  color: #aab0c0;
-  margin-bottom: 35px;
-}
-
-.panel {
-  background: #1b2030;
-  border: 1px solid #30384c;
-  border-radius: 18px;
-  padding: 24px;
-  margin-bottom: 18px;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  margin: 8px 0;
-  border-radius: 10px;
-  border: 1px solid #424b62;
-  background: #10131d;
-  color: white;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  padding: 16px;
-  border: 0;
-  border-radius: 10px;
-  background: #f5b942;
-  color: #171717;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-.secondary {
-  background: #30384c;
-  color: white;
-}
-
-#message {
-  margin-top: 18px;
-  color: #f5b942;
-}
+:root{color-scheme:dark;--bg:#10131d;--panel:#1b2030;--border:#343e55;--text:#f4f6fb;--muted:#aeb8cb;--gold:#f5b942;--green:#73deb0;--red:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#29314a 0%,var(--bg) 45%);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45;padding:24px 16px max(24px,env(safe-area-inset-bottom))}main{max-width:550px;margin:0 auto}header{text-align:center;margin:10px 0 24px}h1{font-size:clamp(29px,7vw,43px);line-height:1.05;letter-spacing:-.04em;margin:8px 0}h1 span{color:var(--gold)}h2{font-size:20px;margin:0 0 12px;line-height:1.25}h3{font-size:16px;margin:0 0 8px}p{margin:8px 0}.muted{color:var(--muted);font-size:14px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin:0 0 14px;box-shadow:0 8px 22px #0002}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap{flex-wrap:wrap}.room-code{font-size:34px;letter-spacing:.12em;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #49556e;background:var(--bg);color:var(--text);border-radius:10px;font:inherit;font-size:16px}textarea{min-height:64px;resize:vertical}button{width:100%;border:0;border-radius:11px;background:var(--gold);color:#171717;font:inherit;font-weight:800;padding:14px 16px;margin-top:12px;cursor:pointer;min-height:46px;touch-action:manipulation}button:disabled{opacity:.42;cursor:not-allowed}button.secondary{background:#333d54;color:var(--text)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--border);font-weight:650}button.small{width:auto;padding:8px 13px;margin:0;font-size:13px;min-height:38px}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}.player:last-child{border:0;padding-bottom:0}.player-name{overflow-wrap:anywhere;min-width:0;font-weight:650}.player.out{opacity:.52}.lives{white-space:nowrap;letter-spacing:2px;color:var(--red);font-size:16px}.tag{display:inline-block;font-size:11px;color:var(--muted);margin-left:7px}.progress{height:7px;background:#30394d;border-radius:8px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--gold);border-radius:8px;transition:width .25s}.question{font-size:24px;font-weight:750;line-height:1.35;overflow-wrap:anywhere;margin:13px 0 18px}.solution{padding:12px 14px;border:1px solid #365d50;border-radius:10px;background:#17352c;color:var(--green);overflow-wrap:anywhere}.status{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px;overflow-wrap:anywhere}.status:empty{display:none}.error{color:var(--red);border-color:#884c55}.good{color:var(--green)}.vote-option{text-align:left;overflow-wrap:anywhere}.history{font-size:14px}.history-item{padding:11px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}.history-item:first-of-type{margin-top:8px}details summary{cursor:pointer;color:var(--muted);font-weight:650;padding:4px 0}footer{text-align:center;margin:14px 0;font-size:12px;color:var(--muted)}[hidden]{display:none!important}.winner{text-align:center;padding:22px 4px}.winner .name{font-size:32px;font-weight:850;color:var(--gold);overflow-wrap:anywhere}.center{text-align:center}.hint{padding:10px 0;color:var(--muted);font-size:14px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}@media(max-width:360px){.panel{padding:15px}.room-code{font-size:29px}}
 </style>
 </head>
 <body>
-
-<div class="container">
-
-  <h1>DER DÜMMSTE<br><span>FLIEGT RAUS</span></h1>
-
-  <p class="subtitle">
-    Das Quizspiel für Freunde
-  </p>
-
-  <div class="panel">
-    <h2>Neues Spiel erstellen</h2>
-
-    <input
-      id="hostName"
-      type="text"
-      placeholder="Dein Spielername"
-      maxlength="20"
-    >
-
-    <button onclick="createGame()">
-      Spiel erstellen
-    </button>
-  </div>
-
-  <div class="panel">
-    <h2>Spiel beitreten</h2>
-
-    <input
-      id="joinName"
-      type="text"
-      placeholder="Dein Spielername"
-      maxlength="20"
-    >
-
-    <input
-      id="roomCode"
-      type="text"
-      placeholder="6-stelliger Raumcode"
-      maxlength="6"
-    >
-
-    <button class="secondary" onclick="joinGame()">
-      Beitreten
-    </button>
-  </div>
-
-  <p id="message"></p>
-
-</div>
+<main>
+<header><div class="eyebrow">Das Quiz für Freunde</div><h1>DER DÜMMSTE<br><span>FLIEGT RAUS</span></h1><p class="muted">3 Leben · 2 Fragen pro Spieler · 1 Gewinner</p></header>
+<section id="entry">
+  <div class="panel"><h2>Neues Spiel erstellen</h2><form id="createForm"><label for="hostName">Dein Spielername</label><input id="hostName" maxlength="20" minlength="2" required autocomplete="nickname" placeholder="Dein Name"><label for="maxPlayers">Maximale Spielerzahl</label><select id="maxPlayers"><option value="3">3 Spieler</option><option value="4">4 Spieler</option><option value="5" selected>5 Spieler</option></select><button type="submit">Spiel erstellen</button></form></div>
+  <div class="panel"><h2>Spiel beitreten</h2><form id="joinForm"><label for="joinName">Dein Spielername</label><input id="joinName" maxlength="20" minlength="2" required autocomplete="nickname" placeholder="Dein Name"><label for="roomCode">Raumcode</label><input id="roomCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" placeholder="000000"><button class="secondary" type="submit">Beitreten</button></form></div>
+  <p class="muted center">Startet euren WhatsApp- oder FaceTime-Anruf separat. Alle spielen mit.</p>
+</section>
+<section id="game" hidden>
+  <div class="panel"><div class="row"><div><div class="eyebrow">Raumcode</div><div class="room-code" id="codeLabel"></div></div><button class="secondary small" id="copyCode" type="button">Kopieren</button></div><div class="muted" id="connection" role="status">Verbindung wird aufgebaut …</div></div>
+  <div id="phasePanel"></div>
+  <div id="playersPanel" class="panel" hidden></div>
+  <div id="historyPanel" class="panel" hidden></div>
+  <button class="ghost" id="leaveButton" type="button">Zur Startseite</button>
+</section>
+<p id="message" class="status" role="status" aria-live="polite"></p>
+<footer>Online-Quiz · Version 2.0</footer>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL = "https://uszinjjdichymiehalwc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_V9lFIp74QvLzlTSUo2H1kw_5XxgWtbw";
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-function showMessage(message) {
-  document.getElementById("message").textContent = message;
-}
-
-async function loadLobby() {
-    const roomCode = localStorage.getItem("room_code");
-    const playerToken = localStorage.getItem("player_token");
-
-    if (!roomCode || !playerToken) {
-        showMessage("Keine aktive Spielverbindung gefunden.");
-        return;
-    }
-
-    const { data, error } = await supabaseClient.rpc("get_room_state", {
-        p_room_code: roomCode,
-        p_player_token: playerToken
-    });
-
-    if (error) {
-        showMessage("Fehler beim Laden der Lobby: " + error.message);
-        return;
-    }
-
-    let playerList = data.players.map(player =>
-        player.seat_order + ". " + player.nickname +
-        (player.seat_order === 1 ? " (Host)" : "")
-    ).join("\n");
-
-    showMessage(
-        "Raum: " + data.room_code +
-        "\nSpieler: " + data.player_count + " / " + data.max_players +
-        "\n\n" + playerList +
-        "\n\n" + (data.can_start ? "Du kannst das Spiel starten." : "Warte auf weitere Spieler.")
-    );
-}
-
-async function createGame() {
-    const nickname = document.getElementById("hostName").value.trim();
-
-    if (nickname.length < 2 || nickname.length > 20) {
-        showMessage("Nickname muss 2 bis 20 Zeichen haben.");
-        return;
-    }
-
-    const { data, error } = await supabaseClient.rpc("create_room", {
-        p_nickname: nickname,
-        p_max_players: 5
-    });
-
-    if (error) {
-        showMessage("Fehler: " + error.message);
-        return;
-    }
-
-    localStorage.setItem("room_code", data.room_code);
-    localStorage.setItem("player_token", data.player_token);
-    localStorage.setItem("player_id", data.player_id);
-
-    showMessage("Spiel erstellt! Dein Raumcode: " + data.room_code);
-await loadLobby();
-}
-
-async function joinGame() {
-    const nickname = document.getElementById("joinName").value.trim();
-    const roomCode = document.getElementById("roomCode").value.trim();
-
-    if (nickname.length < 2 || nickname.length > 20) {
-        showMessage("Nickname muss 2 bis 20 Zeichen haben.");
-        return;
-    }
-
-    if (!/^\d{6}$/.test(roomCode)) {
-        showMessage("Bitte einen gültigen 6-stelligen Raumcode eingeben.");
-        return;
-    }
-
-    const { data, error } = await supabaseClient.rpc("join_room", {
-        p_room_code: roomCode,
-        p_nickname: nickname
-    });
-
-    if (error) {
-        showMessage("Fehler: " + error.message);
-        return;
-    }
-
-    localStorage.setItem("room_code", roomCode);
-    localStorage.setItem("player_token", data.player_token);
-    localStorage.setItem("player_id", data.player_id);
-
-    showMessage("Du bist erfolgreich beigetreten! Raumcode: " + roomCode);
-await loadLobby();
-}
+'use strict';
+const SUPABASE_URL = 'https://uszinjjdichymiehalwc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_V9lFIp74QvLzlTSUo2H1kw_5XxgWtbw';
+const $ = id => document.getElementById(id);
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}) : null;
+let session = null, state = null, busy = false, refreshing = false, epoch = 0, lastPhaseKey = '', lastPlayersKey = '', lastHistoryKey = '';
+let pollTimer = null;
+function el(tag, text, cls){const node=document.createElement(tag);if(text!==undefined&&text!==null)node.textContent=String(text);if(cls)node.className=cls;return node;}
+function add(parent,...children){children.forEach(child=>parent.append(child));return parent;}
+function showMessage(text='',error=false){$('message').textContent=text;$('message').className='status'+(error?' error':'');}
+function button(text,handler,cls=''){const b=el('button',text,cls);b.type='button';b.disabled=busy;b.addEventListener('click',handler);return b;}
+function setBusy(value){busy=value;document.querySelectorAll('button').forEach(b=>{b.disabled=value;});}
+function nameOf(id,s=state){return s?.players?.find(p=>p.player_id===id)?.nickname||'Spieler';}
+function errorMessage(e){const text=e?.message||String(e);return text.includes('players_room_id_nickname_key')?'Dieser Spielername ist in diesem Raum bereits vergeben.':text;}
+async function rpc(fn,args){if(!db)throw new Error('Supabase konnte nicht geladen werden. Bitte Internetverbindung prüfen und neu laden.');const {data,error}=await db.rpc(fn,args);if(error)throw error;return data;}
+function storeSession(s){session=s;epoch++;try{sessionStorage.setItem('ddfr_session',JSON.stringify(s));localStorage.setItem('ddfr_session',JSON.stringify(s));localStorage.setItem('room_code',s.room_code);localStorage.setItem('player_token',s.player_token);localStorage.setItem('player_id',s.player_id);}catch(e){/* Das Spiel läuft auch ohne persistenten Speicher. */}}
+function restoreSession(){try{const raw=sessionStorage.getItem('ddfr_session')||localStorage.getItem('ddfr_session');if(raw){const s=JSON.parse(raw);if(s?.room_code&&s?.player_token&&s?.player_id)return s;}const s={room_code:localStorage.getItem('room_code'),player_token:localStorage.getItem('player_token'),player_id:localStorage.getItem('player_id')};return s.room_code&&s.player_token&&s.player_id?s:null;}catch(e){return null;}}
+function openGame(){state=null;lastPhaseKey='';lastPlayersKey='';lastHistoryKey='';$('entry').hidden=true;$('game').hidden=false;$('codeLabel').textContent=session.room_code;$('connection').textContent='Verbindung wird aufgebaut …';$('playersPanel').hidden=true;$('historyPanel').hidden=true;$('phasePanel').replaceChildren(el('div','Spiel wird geladen …','panel muted'));if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(()=>refresh(),2000);}
+function leaveGame(){if(!confirm('Zur Startseite wechseln? Dein Spieler bleibt im Raum.'))return;epoch++;if(pollTimer)clearInterval(pollTimer);pollTimer=null;try{const old=JSON.parse(localStorage.getItem('ddfr_session')||'null');if(!old||old.player_token===session?.player_token){['ddfr_session','room_code','player_token','player_id'].forEach(k=>localStorage.removeItem(k));}sessionStorage.removeItem('ddfr_session');}catch(e){}session=null;state=null;$('game').hidden=true;$('entry').hidden=false;showMessage();}
+async function enterGame(kind){if(busy)return;const nickname=$(kind==='create'?'hostName':'joinName').value.trim();const code=$('roomCode').value.trim();if(nickname.length<2||nickname.length>20){showMessage('Nickname muss 2 bis 20 Zeichen haben.',true);return;}if(kind==='join'&&!/^\d{6}$/.test(code)){showMessage('Bitte einen gültigen sechsstelligen Raumcode eingeben.',true);return;}setBusy(true);showMessage();try{const data=kind==='create'?await rpc('create_room',{p_nickname:nickname,p_max_players:Number($('maxPlayers').value)}):await rpc('join_room',{p_room_code:code,p_nickname:nickname});const s={room_code:kind==='create'?data?.room_code:code,player_id:data?.player_id,player_token:data?.player_token};if(!s.room_code||!s.player_id||!s.player_token)throw new Error('Unvollständige Rückgabe vom Server. Bitte nicht mehrfach klicken.');storeSession(s);openGame();}catch(e){showMessage(errorMessage(e),true);}finally{setBusy(false);}if(session)await refresh();}
+async function refresh(){if(!session||busy||refreshing)return;refreshing=true;const e=epoch;const current=session;try{const next=await rpc('ddfr_state',{p_room_code:current.room_code,p_player_token:current.player_token});if(e!==epoch)return;if(!next||!Array.isArray(next.players))throw new Error('Unvollständiger Spielstatus.');state=next;$('connection').textContent='Automatisch aktualisiert · alle 2 Sekunden';render(next);}catch(err){if(e!==epoch)return;$('connection').textContent='Verbindung unterbrochen · erneuter Versuch automatisch';if(!state)showMessage('Spielstatus: '+errorMessage(err),true);}finally{refreshing=false;}}
+async function action(kind,target=null,answer=null,turn=null){if(!session||busy)return;setBusy(true);showMessage();try{await rpc('ddfr_action',{p_room_code:session.room_code,p_player_token:session.player_token,p_action:kind,p_target:target,p_answer:answer,p_turn:turn});}catch(e){showMessage(errorMessage(e),true);}finally{setBusy(false);}await refresh();}
+function progress(parent,value,total){const bar=el('div',null,'progress');const fill=el('div');fill.style.width=(total?Math.min(100,100*value/total):0)+'%';add(bar,fill);add(parent,bar);}
+function panel(title){const p=el('section',null,'panel');if(title)add(p,el('h2',title));return p;}
+function renderPlayers(s){const key=JSON.stringify([s.players,s.you_id,s.player_count,s.max_players]);if(key===lastPlayersKey)return;lastPlayersKey=key;const p=$('playersPanel');p.hidden=false;p.replaceChildren();const head=el('div',null,'row');add(head,el('h2','Spieler'),el('span',s.player_count+' / '+s.max_players,'muted'));add(p,head);for(const player of s.players){const line=el('div',null,'player'+(player.eliminated?' out':''));const name=el('div',player.nickname,'player-name');if(player.seat_order===1)add(name,el('span','HOST','tag'));if(player.player_id===s.you_id)add(name,el('span','DU','tag'));if(player.eliminated)add(name,el('span','RAUS','tag'));const hp=Math.max(0,Math.min(3,Number(player.lives)||0));const lives=el('span','♥'.repeat(hp)+'♡'.repeat(3-hp),'lives');lives.setAttribute('aria-label',hp+' Leben');add(line,name,lives);add(p,line);}}
+function renderHistory(s){const items=s.completed||[];const key=JSON.stringify([items,s.players.map(p=>[p.player_id,p.nickname])]);if(key===lastHistoryKey)return;lastHistoryKey=key;const box=$('historyPanel');const wasOpen=box.querySelector('details')?.open;box.hidden=items.length===0;box.replaceChildren();if(!items.length)return;const d=el('details',null,'history');d.open=Boolean(wasOpen)||s.phase==='voting';add(d,el('summary','Beantwortete Fragen ('+items.length+')'));for(const t of items){const item=el('div',null,'history-item');add(item,el('h3',nameOf(t.answerer_id,s)),el('p',t.question||'Frage'),el('p','Antwort: '+(t.answer||'Mündlich beantwortet'),'muted'),el('p','Richtig: '+(t.correct_answer||'Nicht hinterlegt'),'good'));add(d,item);}add(box,d);}
+function render(s){renderPlayers(s);renderHistory(s);const pkey=JSON.stringify([s.phase,s.cycle,s.turn_index,s.turn,s.turn_total,s.player_count,s.can_start,s.is_host,s.you_id,s.candidates,s.runoff,s.can_vote,s.has_voted,s.votes_submitted,s.votes_required,s.jury,s.result,s.players.map(p=>[p.player_id,p.nickname,p.eliminated])]);if(pkey===lastPhaseKey)return;lastPhaseKey=pkey;const area=$('phasePanel');area.replaceChildren();let p;const me=s.players.find(x=>x.player_id===s.you_id);
+if(s.phase==='waiting'){p=panel('Warten auf Mitspieler');add(p,el('p','Teile den Raumcode mit deinen Freunden.','muted'));progress(p,s.player_count,s.max_players);add(p,el('p',s.player_count+' von '+s.max_players+' Spielern sind beigetreten.'));if(s.can_start)add(p,button('Spiel starten',()=>action('start')));else add(p,el('p',s.player_count<3?'Mindestens 3 Spieler erforderlich.':'Der Host kann das Spiel starten.','hint'));}
+else if(s.phase==='asking'){const t=s.turn||{};p=panel();add(p,el('div','Runde '+s.cycle+' · Frage '+(s.turn_index+1)+' von '+s.turn_total,'eyebrow'));progress(p,s.turn_index,s.turn_total);add(p,el('h2',nameOf(t.answerer_id,s)+' ist dran'));add(p,el('p',nameOf(t.reader_id,s)+' liest die Frage vor.','muted'));if(t.reader_id===s.you_id){add(p,el('p','Du bist der Vorleser. Lies die Frage laut vor.','hint'),el('p',t.category||'Allgemeinwissen','eyebrow'),el('div',t.question||'Frage konnte nicht geladen werden.','question'),el('div','Richtige Antwort: '+(t.correct_answer||'Nicht hinterlegt'),'solution'));const label=el('label','Gegebene Antwort (optional)');label.htmlFor='answerNote';const note=el('textarea');note.id='answerNote';note.maxLength=1000;note.placeholder='Antwort notieren oder leer lassen';add(p,label,note,button('Antwort abschließen · weiter',()=>action('record',t.answerer_id,note.value,s.cycle+':'+s.turn_index)));add(p,el('p','Die Lösung erst nach der mündlichen Antwort verraten.','hint'));}else if(t.answerer_id===s.you_id){add(p,el('h2','Du bist dran!'),el('p','Höre auf die Frage und antworte laut im Videoanruf. Der Vorleser schließt danach deinen Zug ab.'));}else{add(p,el('p','Hört im Videoanruf mit.','hint'));}add(p,el('p','Erst nach zwei Fragen pro aktivem Spieler wird abgestimmt.','muted'));}
+else if(s.phase==='voting'){p=panel(s.runoff?'Stichwahl':'Anonyme Abstimmung');add(p,el('p','Wer hat in dieser Runde am schlechtesten abgeschnitten?'));if(s.jury)add(p,el('p','Finale: Die ausgeschiedenen Spieler bilden die Jury.','hint'));if(s.runoff)add(p,el('p','Gleichstand: Wähle zwischen den verbliebenen Kandidaten.','hint'));if(s.can_vote){for(const id of (s.candidates||[]).filter(id=>id!==s.you_id)){add(p,button(nameOf(id,s),()=>{if(confirm('Anonym für '+nameOf(id,s)+' abstimmen?'))action('vote',id,s.cycle+':'+s.runoff);},'secondary vote-option'));}}else add(p,el('p',s.has_voted?'Deine Stimme wurde abgegeben.':s.jury?'Die Jury stimmt ab.':me?.eliminated?'Du bist ausgeschieden und schaust zu.':'Du kannst hier nicht abstimmen.','hint'));progress(p,s.votes_submitted,s.votes_required);add(p,el('p',s.votes_submitted+' von '+s.votes_required+' Stimmen abgegeben.','muted'),el('p','Einzelstimmen bleiben geheim. Das Ergebnis erscheint automatisch.','muted'));}
+else if(s.phase==='result'||s.phase==='finished'){const r=s.result||{};p=panel(s.phase==='finished'?'Spiel beendet':'Abstimmungsergebnis');if(s.phase==='finished'){const w=el('div',null,'winner');add(w,el('div','GEWINNER','eyebrow'),el('div',nameOf(r.winner_id,s),'name'));add(p,w);}add(p,el('h2',nameOf(r.loser_id,s)+' verliert ein Leben'));add(p,el('p',r.eliminated?'Ausgeschieden!':'Noch '+r.lives_remaining+' Leben.'));if(r.random_tiebreak)add(p,el('p','Auch die Stichwahl war unentschieden. Das Los hat entschieden.','hint'));for(const v of (r.vote_summary||[])){const row=el('div',null,'player');add(row,el('span',nameOf(v.player_id,s)),el('span',v.votes+' Stimme'+(v.votes===1?'':'n'),'muted'));add(p,row);}if(s.phase==='result'){if(!me?.eliminated)add(p,button('Nächste Runde',()=>action('next')));else add(p,el('p','Warte auf den Beginn der nächsten Runde.','hint'));}}
+else{p=panel('Dieser Raum nutzt eine ältere Spielversion');add(p,el('p','Bitte gehe zur Startseite und erstelle einen neuen Raum.','muted'));}add(area,p);}
+$('createForm').addEventListener('submit',e=>{e.preventDefault();enterGame('create');});$('joinForm').addEventListener('submit',e=>{e.preventDefault();enterGame('join');});$('leaveButton').addEventListener('click',leaveGame);$('copyCode').addEventListener('click',async()=>{if(!session)return;try{await navigator.clipboard.writeText(session.room_code);showMessage('Raumcode kopiert.');}catch(e){showMessage('Dein Raumcode: '+session.room_code);}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});window.addEventListener('focus',()=>refresh());
+if(!db){showMessage('Supabase konnte nicht geladen werden. Bitte Internetverbindung prüfen und Seite aktualisieren.',true);}else{session=restoreSession();if(session){openGame();refresh();}}
 </script>
-
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
