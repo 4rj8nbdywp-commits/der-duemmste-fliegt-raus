@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Dümmste fliegt raus</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #10131d;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+h1 span {
+  color: #f5b942;
+}
+
+.subtitle {
+  color: #aab0c0;
+  margin-bottom: 35px;
+}
+
+.panel {
+  background: #1b2030;
+  border: 1px solid #30384c;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #424b62;
+  background: #10131d;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #f5b942;
+  color: #171717;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.secondary {
+  background: #30384c;
+  color: white;
+}
+
+#message {
+  margin-top: 18px;
+  color: #f5b942;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>DER DÜMMSTE<br><span>FLIEGT RAUS</span></h1>
+
+  <p class="subtitle">
+    Das Quizspiel für Freunde
+  </p>
+
+  <div class="panel">
+    <h2>Neues Spiel erstellen</h2>
+
+    <input
+      id="hostName"
+      type="text"
+      placeholder="Dein Spielername"
+      maxlength="20"
+    >
+
+    <button onclick="createGame()">
+      Spiel erstellen
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>Spiel beitreten</h2>
+
+    <input
+      id="joinName"
+      type="text"
+      placeholder="Dein Spielername"
+      maxlength="20"
+    >
+
+    <input
+      id="roomCode"
+      type="text"
+      placeholder="6-stelliger Raumcode"
+      maxlength="6"
+    >
+
+    <button class="secondary" onclick="joinGame()">
+      Beitreten
+    </button>
+  </div>
+
+  <p id="message"></p>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "DEINE_SUPABASE_URL";
+const SUPABASE_KEY = "DEIN_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showMessage(message) {
+  document.getElementById("message").textContent = message;
+}
+
+async function createGame() {
+  const nickname = document.getElementById("hostName").value.trim();
+
+  if (!nickname) {
+    showMessage("Bitte gib deinen Spielernamen ein.");
+    return;
+  }
+
+  showMessage("Spiel wird erstellt ...");
+
+  const { data, error } = await supabaseClient.rpc("create_room", {
+    p_nickname: nickname,
+    p_max_players: 5
+  });
+
+  if (error) {
+    showMessage("Fehler: " + error.message);
+    return;
+  }
+
+  console.log(data);
+  showMessage("Antwort erhalten. Wir prüfen jetzt die Rückgabe.");
+}
+
+async function joinGame() {
+  const nickname = document.getElementById("joinName").value.trim();
+  const roomCode = document.getElementById("roomCode").value.trim();
+
+  if (!nickname || !roomCode) {
+    showMessage("Bitte Name und Raumcode eingeben.");
+    return;
+  }
+
+  showMessage("Beitritt wird geprüft ...");
+
+  const { data, error } = await supabaseClient.rpc("join_room", {
+    p_room_code: roomCode,
+    p_nickname: nickname
+  });
+
+  if (error) {
+    showMessage("Fehler: " + error.message);
+    return;
+  }
+
+  console.log(data);
+  showMessage("Antwort erhalten. Wir prüfen jetzt die Rückgabe.");
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
